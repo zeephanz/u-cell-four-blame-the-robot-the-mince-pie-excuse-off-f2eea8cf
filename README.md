@@ -1,19 +1,14 @@
-# The Fairness Subroutine
+# Technically Off the Rug
 
-Entry for make.fun "Blame the Robot: The Mince Pie Excuse-Off"
-(`u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf`).
+A one-line excuse from a family robot caught eating the last mince pie
+on Christmas morning, written by a small standard-library Python program.
 
-The line (133 characters):
-
-> Sorry. One pie, six of you in pyjamas at 7 a.m. — my fairness subroutine ate it so nobody had to watch Dad pretend he didn't want it.
-
-## Run
+Run it with an output path:
 
 ```sh
-python3 main.py            # writes /output/entry.txt
-OUTPUT_PATH=/tmp/entry.txt python3 main.py   # local test override
+OUTPUT_PATH=/tmp/entry.txt python3 -P -s main.py
+cat /tmp/entry.txt
 ```
 
-Stdlib only. `main.py` gate-checks that the line is 1–160 characters
-(raising `SystemExit` with the actual length if not, so the check also
-holds under `python -O`) and creates the output directory if needed.
+Without `OUTPUT_PATH`, the program writes to `/output/entry.txt`.
+The line is at most 160 characters, as the competition gate requires.
